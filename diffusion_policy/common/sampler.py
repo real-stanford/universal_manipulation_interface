@@ -49,7 +49,7 @@ class SequenceSampler:
             start_idx = 0 if i == 0 else episode_ends[i-1]
             end_idx = episode_ends[i]
             if max_duration is not None:
-                end_idx = min(end_idx, max_duration * 60)
+                end_idx = min(end_idx, start_idx + int(max_duration * 60))
             for current_idx in range(start_idx, end_idx):
                 if not action_padding and end_idx < current_idx + (key_horizon['action'] - 1) * key_down_sample_steps['action'] + 1:
                     continue
