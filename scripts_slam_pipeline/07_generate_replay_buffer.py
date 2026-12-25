@@ -251,15 +251,17 @@ def main(input, output, out_res, out_fov, compression_level,
                     # limit number of inflight tasks
                     completed, futures = concurrent.futures.wait(futures, 
                         return_when=concurrent.futures.FIRST_COMPLETED)
+                    for future in completed:
+                        future.result()
                     pbar.update(len(completed))
 
                 futures.add(executor.submit(video_to_zarr, 
                     out_replay_buffer, mp4_path, tasks))
 
             completed, futures = concurrent.futures.wait(futures)
+            for future in completed:
+                future.result()
             pbar.update(len(completed))
-
-    print([x.result() for x in completed])
 
     # dump to disk
     print(f"Saving ReplayBuffer to {output}")
