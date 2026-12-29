@@ -79,6 +79,11 @@ class TrainDiffusionUnetImageWorkspace(BaseWorkspace):
             **optimizer_cfg
         )
 
+        # Checkpoints saved with resume=False restore global_step but omit the
+        # optimizer. The scheduler still needs each group's base learning rate.
+        for group in self.optimizer.param_groups:
+            group['initial_lr'] = group['lr']
+
         # configure training state
         self.global_step = 0
         self.epoch = 0
